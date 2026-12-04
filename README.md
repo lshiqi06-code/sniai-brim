@@ -24,9 +24,9 @@ Put your menu bar icons into boxes you set up yourself. Click a box and the icon
 
 1. Download the latest `Brim-x.y.z.dmg` from Releases, open it and drag brim into Applications. The window that opens shows these same steps.
 2. brim isn't notarized yet, so the first time you open it macOS will stop it. This is expected:
-   1. Open brim. macOS says it can't verify it: click **Done**.
-   2. Go to **System Settings → Privacy & Security** and scroll to the bottom.
-   3. Next to brim, click **Open Anyway** and enter your password. You only do this once.
+   1. Open brim. macOS says it can't verify it: click **Done**. The highlighted button is *Move to Trash*, so don't just press Return.
+   2. Go to **System Settings → Privacy & Security** and scroll down to **Security**. There's a line saying brim was blocked to protect your Mac.
+   3. Click **Open Anyway** next to it and enter your password. You only do this once.
 3. Allow **Accessibility** when asked. brim opens the right settings page and shows you what to do. It uses Accessibility to read the menu bar icons and to open their menus for you. Screen Recording is optional.
 
 ![Opening brim for the first time](Resources/install-guide/first-launch.png)
@@ -87,9 +87,9 @@ Code: MIT, © 2026 lblus. The name *sniai brim*, the app icon and the box design
 
 1. 在 Releases 下载最新的 `Brim-x.y.z.dmg`，打开后把 brim 拖进“应用程序”。打开的那个窗口上就印着下面这几步。
 2. brim 还没有经过苹果公证，第一次打开会被系统拦下，这是正常的：
-   1. 打开 brim，系统提示无法验证：点“完成”。
-   2. 打开“系统设置 → 隐私与安全性”，拉到最下面。
-   3. 在 brim 那一行点“仍要打开”，输入密码。只用做这一次。
+   1. 打开 brim，系统提示无法验证：点“完成”。高亮的那个按钮是“移到废纸篓”，别直接按回车。
+   2. 打开“系统设置 → 隐私与安全”，往下翻到“安全性”，那里有一行说 brim 已被阻止。
+   3. 点那一行旁边的“仍要打开”，输入密码。只用做这一次。
 3. 按提示打开“辅助功能”：brim 会替你打开那一页设置，并在旁边告诉你怎么做。brim 靠它读出菜单栏上有哪些图标、替你打开它们的菜单。“屏幕录制”可以不开。
 
 ![第一次打开 brim](Resources/install-guide/first-launch.png)

@@ -11,8 +11,10 @@ EN = "/System/Library/Fonts/SFNS.ttf"
 PAPER, BAND, INK, SOFT, LEAF, LASER = "#EAF1ED", "#7FA398", "#16302B", "#4E6A63", "#54B399", "#2257EE"
 
 STEPS = [
-    ("打开 brim，系统会拦下：点“完成”", "Open brim. macOS stops it: click Done"),
-    ("系统设置 → 隐私与安全性，拉到最下面", "System Settings → Privacy & Security, scroll down"),
+    # 2026-12-04 在 macOS 27.3 上真触发核对过：按钮“完成 / 移到废纸篓”（后者是高亮默认），
+    # 设置页叫“隐私与安全”，“已阻止……以保护 Mac”和“仍要打开”在页面中间的“安全性”一栏
+    ("打开 brim，系统会拦下：点“完成”，别点“移到废纸篓”", "Open brim. macOS stops it: click Done, not Move to Trash"),
+    ("系统设置 → 隐私与安全，往下翻到“安全性”", "System Settings → Privacy & Security, scroll down to Security"),
     ("在 brim 那一行点“仍要打开”，输入密码", "Next to brim, click Open Anyway, enter your password"),
 ]
 
