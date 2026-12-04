@@ -122,7 +122,7 @@ final class MenuBarStash {
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) { MainActor.assumeIsolated { self?.refreshIcons() } }
         }
 
-        // 等菜单栏排好再读；第一次用就打开整理窗口让用户自己挑
+        // 等菜单栏排好再读；第一次用就显示欢迎窗口
         Timer.scheduledTimer(withTimeInterval: 1, repeats: false) { [weak self] _ in
             MainActor.assumeIsolated { self?.firstLook() }
         }
@@ -130,7 +130,7 @@ final class MenuBarStash {
         watch = Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated {
                 guard let self else { return }
-                if !self.trusted, MenuBarItems.trusted { self.trusted = true }
+                self.recheckPermission()
                 // 打开着别的应用的菜单时不读：读辅助功能要等对方回话，不能耽误“菜单关了就收回”
                 if self.peeking == nil, NSApp.keyWindow?.identifier?.rawValue == "brim.settings" { self.refreshIcons() }
             }
@@ -188,15 +188,31 @@ final class MenuBarStash {
 
     private func firstLook() {
         refreshIcons()
-        if config == nil {
-            config = .starter
-            // 第一次整理：菜单只能挂在自己图标上的应用先留在菜单栏上
-            for icon in known where isOwnMenuOnly(icon) { config?.set(icon.id, to: .visible) }
-            save()
-            syncBoxItems()
-            applyHiding()
-            openOrganizer()
-        }
+        // 第一次用：先显示欢迎窗口，等用户打开“辅助功能”、点了“开始整理”再建收纳格（setUpFirstBox）。
+        // 以前一打开就建：那时还没有“辅助功能”，一个图标都读不到，等权限打开后读到的图标全被当成
+        // “第一次整理以后才装的应用”显示在菜单栏上，收纳格是空的
+        if config == nil { WelcomeWindow.shared?.show() }
+    }
+
+    /// 欢迎窗口里点了“开始整理”：读一遍菜单栏，建一个“收纳”格，其他应用的图标先放进去并隐藏，
+    /// 菜单只能挂在自己图标上的应用先显示在菜单栏上，再打开整理页让用户自己挑。
+    func setUpFirstBox() {
+        guard config == nil else { return openOrganizer() }
+        recheckPermission()
+        guard trusted else { return }
+        WelcomeWindow.shared?.close()
+        refreshIcons()
+        config = .starter
+        for icon in known where isOwnMenuOnly(icon) { config?.set(icon.id, to: .visible) }
+        save()
+        syncBoxItems()
+        applyHiding()
+        openOrganizer()
+    }
+
+    /// 用户在系统设置里打开了“辅助功能”：记下来（权限引导发现时马上调，不用等每 3 秒的那一眼）
+    func recheckPermission() {
+        if !trusted, MenuBarItems.trusted { trusted = true }
     }
 
     // MARK: 收纳格
@@ -736,7 +752,11 @@ final class MenuBarStash {
     // MARK: 整理
 
     /// 整理收纳格就是设置窗口的“收纳”那一页
-    func openOrganizer() { SettingsWindow.shared?.show(.stash) }
+    func openOrganizer() {
+        // 还没建收纳格（第一次用时把欢迎窗口关掉了）：回到欢迎窗口
+        if config == nil, let welcome = WelcomeWindow.shared { return welcome.show() }
+        SettingsWindow.shared?.show(.stash)
+    }
 
     func update(_ change: (inout StashConfig) -> Void) {
         guard var c = config else { return }

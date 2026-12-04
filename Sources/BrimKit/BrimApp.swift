@@ -6,13 +6,16 @@ import BrimCore
 final class AppDelegate: NSObject, NSApplicationDelegate {
     var stash: MenuBarStash?
     var settings: SettingsWindow?
+    var welcome: WelcomeWindow?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let stash = MenuBarStash()
         self.stash = stash
         settings = SettingsWindow(stash: stash)
-        // 收纳格要用“辅助功能”权限读菜单栏图标；没有的话请系统弹一次授权提示
-        if !MenuBarItems.trusted { MenuBarItems.askForPermission() }
+        welcome = WelcomeWindow(stash: stash)
+        // 收纳格要用“辅助功能”权限读菜单栏图标；没有的话请系统弹一次授权提示。
+        // 第一次用（还没有收纳格）不弹：交给欢迎窗口一步一步来，不一打开就弹一串系统提示
+        if !MenuBarItems.trusted && stash.config != nil { MenuBarItems.askForPermission() }
         PermissionGuide.resumeIfPending()
         AppLocation.offerMoveIfNeeded()
         // brim --settings [哪一页：stash / permissions / general]：一打开就显示设置窗口，看设置界面时用
@@ -20,6 +23,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let page = CommandLine.arguments.dropFirst(i + 1).first.flatMap(SettingsPage.init(rawValue:))
             settings?.show(page)
         }
+        // brim --welcome：不管有没有收纳格都显示欢迎窗口，看界面时用（已经有收纳格时“开始整理”只打开整理页）
+        if CommandLine.arguments.contains("--welcome") { welcome?.show() }
     }
 }
 

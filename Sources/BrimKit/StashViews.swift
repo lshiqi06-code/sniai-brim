@@ -113,7 +113,18 @@ struct OrganizerView: View {
                 Divider()
                 footer
             } else {
-                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                // 第一次用、还没点“开始整理”（欢迎窗口被关掉了，直接从设置进来）
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(L("还没有收纳格", "No boxes yet")).font(.title3.weight(.semibold))
+                    Text(L("其他应用的图标会先放进一个“收纳”格并隐藏，菜单读不出来的应用继续显示在菜单栏上。之后可以在这里按自己的习惯调整。",
+                           "Icons from other apps go into a box called Stash and are hidden. Apps whose menus brim can't read stay in the menu bar. You can rearrange everything here afterwards."))
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Button(L("开始整理", "Get Started")) { stash.setUpFirstBox() }
+                        .buttonStyle(.borderedProminent)
+                }
+                .padding(22)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
         }
         .frame(minWidth: 520, minHeight: 520)
