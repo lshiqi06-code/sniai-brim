@@ -1,0 +1,72 @@
+name: An icon or its menu doesn't open right · 图标或菜单打不开
+description: You click an icon inside a box and its menu or panel doesn't open the way it should. 在收纳格里点一个图标，它的菜单或面板没有正常打开。
+labels: ["app compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every app builds its menu bar item a little differently, so the app's name and version matter most here.
+        每个应用的菜单栏图标做法都不太一样，所以这里最要紧的是应用名和版本。
+  - type: input
+    id: app
+    attributes:
+      label: App and version · 应用和版本
+      description: The app whose icon you clicked. Its version is usually in its About window. 你点的是哪个应用的图标；版本一般在它的“关于”里。
+      placeholder: "e.g. Clash Verge 2.2.3"
+    validations:
+      required: true
+  - type: dropdown
+    id: click
+    attributes:
+      label: Which click · 怎么点的
+      options:
+        - Left click · 左键
+        - Right click · 右键
+        - Both · 都试了
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: What happened · 发生了什么
+      options:
+        - Nothing opened · 什么都没弹出来
+        - The icon flashed back into the menu bar · 图标先闪回了菜单栏
+        - A menu opened, but in the wrong place · 菜单弹出来了，但位置不对
+        - A menu opened, but choosing an item did nothing · 菜单弹出来了，但点了里面的项没反应
+        - The menu bar froze or flickered · 菜单栏卡住或闪了一下
+        - Something else · 别的情况
+    validations:
+      required: true
+  - type: dropdown
+    id: screen-recording
+    attributes:
+      label: Screen Recording for brim · brim 的屏幕录制权限
+      description: System Settings › Privacy & Security › Screen Recording. 系统设置 › 隐私与安全性 › 屏幕录制。
+      options:
+        - On · 开着
+        - Off · 没开
+        - Not sure · 不确定
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version · macOS 版本
+      description: Apple menu › About This Mac. 苹果菜单 › 关于本机。
+      placeholder: "e.g. 27.3"
+    validations:
+      required: true
+  - type: input
+    id: brim
+    attributes:
+      label: brim version · brim 版本
+      description: Settings › General. 设置 › 通用。
+      placeholder: "e.g. 0.5.0"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else · 其他
+      description: A screen recording helps a lot, if you're happy to share one. Please crop out anything private. 方便的话附一段录屏会很有帮助，记得遮掉私人内容。
