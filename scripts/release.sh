@@ -3,7 +3,7 @@
 # 再做一个安装盘 build/Brim-版本号.dmg，打开就是安装指引（见 make_dmg.sh）。
 # 有“Developer ID Application”证书、并设了 NOTARY_PROFILE（xcrun notarytool store-credentials 存的名字）时，
 # 加上 hardened runtime、送去公证、把公证结果钉进 app，别人下载后能直接打开；
-# 没有的话照旧用 Apple 开发证书签名，别人第一次打开要去“系统设置 › 隐私与安全性”点“仍要打开”。
+# 没有的话照旧用 Apple 开发证书签名，别人第一次打开要去“系统设置 › 隐私与安全”点“仍要打开”。
 # 用法：BRIM_SIGN_IDENTITY="Apple Development: 名字 (编号)" ./scripts/release.sh
 # 证书的全名会写进包里，所以没有 Developer ID 时必须明确指定用哪张，不替你挑。
 # 收费版借这个脚本打包：BRIM_PACKAGE、BRIM_PRODUCT 同 build_and_run.sh
@@ -32,7 +32,7 @@ if [[ -n "$DEVID" && -n "${NOTARY_PROFILE:-}" ]]; then
   rm -f build/notarize.zip
   NOTE="已公证"
 else
-  NOTE="未公证：别人第一次打开要去“系统设置 › 隐私与安全性”点“仍要打开”"
+  NOTE="未公证：别人第一次打开要去“系统设置 › 隐私与安全”点“仍要打开”"
 fi
 
 ZIP="build/Brim-$VERSION.zip"
